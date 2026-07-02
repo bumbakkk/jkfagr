@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>THE 1% CLUB - A.I, Personal Branding & Digital Income Mastery</title>
+<meta name="description" content="Empowering Mongolians worldwide to build 1% lives through A.I, Personal Branding and Digital Income Mastery.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a0a;
+    --bg-2:#111111;
+    --bg-3:#161616;
+    --bg-card:#181818;
+    --line:rgba(255,255,255,.08);
+    --line-strong:rgba(255,255,255,.16);
+    --text:#ededed;
+    --text-dim:#a8a8a8;
+    --text-faint:#6e6e6e;
+    --gold:#c9a45c;
+    --gold-bright:#e6c179;
+    --gold-dark:#7c6435;
+    --green:#34d399;
+    --max:1200px;
+    --rad:14px;
+    --rad-lg:22px;
+    --serif:"Cormorant Garamond", Georgia, serif;
+    --sans:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;scroll-behavior:smooth}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+
+  /* ---------- Decorative background ---------- */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(201,164,92,.08), transparent 60%),
+      radial-gradient(900px 500px at -10% 20%, rgba(201,164,92,.04), transparent 60%),
+      linear-gradient(180deg, #0a0a0a 0%, #0c0c0c 100%);
+  }
+  body::after{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;
+    background-image:
+      linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+    background-size:42px 42px;
+    mask-image:radial-gradient(ellipse at center, black 30%, transparent 80%);
+  }
+  main, header, footer{position:relative;z-index:1}
+
+  /* ---------- Navigation ---------- */
+  .nav{position:sticky;top:0;z-index:50;backdrop-filter:saturate(140%) blur(14px);background:rgba(10,10,10,.72);border-bottom:1px solid var(--line);}
+  .nav-inner{max-width:var(--max);margin:0 auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand-mark{width:34px;height:34px;border-radius:8px;background:#000;display:grid;place-items:center;border:1px solid var(--line-strong);overflow:hidden}
+  .brand-mark img{width:100%;height:100%;object-fit:cover}
+  .brand-name{font-family:var(--serif);font-weight:600;letter-spacing:.22em;font-size:13px;color:#fff}
+  .nav-links{display:flex;gap:28px;font-size:13.5px;color:var(--text-dim)}
+  .nav-links a{transition:color .2s}
+  .nav-links a:hover{color:var(--gold-bright)}
+  .nav-cta{font-size:13px;letter-spacing:.05em;padding:10px 18px;border-radius:999px;border:1px solid var(--gold);color:var(--gold-bright);transition:.25s}
+  .nav-cta:hover{background:var(--gold);color:#0a0a0a}
+  @media (max-width:780px){ .nav-links{display:none} }
+
+  /* ---------- Buttons ---------- */
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:16px 30px;border-radius:999px;font-weight:600;font-size:15px;letter-spacing:.04em;transition:transform .2s ease,box-shadow .25s ease,background .25s,color .25s;cursor:pointer;border:1px solid transparent;white-space:nowrap}
+  .btn-primary{background:linear-gradient(180deg, var(--gold-bright), var(--gold));color:#0a0a0a;box-shadow:0 10px 30px -8px rgba(201,164,92,.45), inset 0 1px 0 rgba(255,255,255,.3)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 40px -10px rgba(201,164,92,.55), inset 0 1px 0 rgba(255,255,255,.4)}
+  .btn-ghost{border-color:var(--line-strong);color:var(--text)}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold-bright)}
+  .btn .arrow{display:inline-block;transition:transform .25s}
+  .btn:hover .arrow{transform:translateX(3px)}
+
+  /* ---------- Sections ---------- */
+  section{padding:120px 22px;position:relative}
+  .container{max-width:var(--max);margin:0 auto}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+  .eyebrow::before{content:"";width:28px;height:1px;background:var(--gold);opacity:.7}
+  h1,h2,h3{font-family:var(--serif);font-weight:500;color:#fff;letter-spacing:-.01em;line-height:1.1;margin:0}
+  h2{font-size:clamp(32px, 4.4vw, 54px)}
+  h3{font-size:24px}
+  .lede{font-size:clamp(15px,1.15vw,18px);color:var(--text-dim);max-width:680px;margin-top:18px}
+  .divider-line{width:60px;height:1px;background:var(--gold);margin:18px 0 0}
+
+  /* ---------- HERO ---------- */
+  .hero{padding:0;min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;overflow:hidden;border-bottom:1px solid var(--line);position:relative}
+
+  /* ---------- Scroll indicator ---------- */
+  .scroll-cue{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);z-index:5;display:inline-flex;flex-direction:column;align-items:center;gap:10px;color:var(--text-dim);font-size:11px;letter-spacing:.32em;text-transform:uppercase;cursor:pointer;background:none;border:0;padding:8px 14px;font-family:var(--sans);transition:color .25s}
+  .scroll-cue:hover{color:var(--gold-bright)}
+  .scroll-cue .label{opacity:.85}
+  .scroll-cue .mouse{width:22px;height:36px;border:1.5px solid currentColor;border-radius:14px;position:relative;opacity:.7}
+  .scroll-cue .mouse::before{content:"";position:absolute;top:7px;left:50%;width:2px;height:7px;background:currentColor;border-radius:1px;transform:translateX(-50%);animation:scrollDot 1.6s cubic-bezier(.65,.05,.36,1) infinite}
+  @keyframes scrollDot{
+    0%{opacity:0;transform:translate(-50%, -2px)}
+    35%{opacity:1}
+    70%{opacity:1;transform:translate(-50%, 12px)}
+    100%{opacity:0;transform:translate(-50%, 14px)}
+  }
+  @media (max-width:980px){.scroll-cue{display:none}}
+  .hero-art{position:relative;height:100vh;min-height:640px;background:#000}
+  .hero-art img{width:100%;height:100%;object-fit:cover;object-position:center;opacity:.92;filter:contrast(1.04) saturate(.9)}
+  .hero-art::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg, transparent 50%, var(--bg) 100%), linear-gradient(180deg, transparent 60%, rgba(0,0,0,.6))}
+  .hero-content{padding:80px 64px;max-width:640px}
+  .hero-flag{font-size:14px;letter-spacing:.4em;color:var(--gold);margin-bottom:28px}
+  .hero h1{font-size:clamp(44px, 5.6vw, 76px);font-weight:400;letter-spacing:.02em}
+  .hero h1 .accent{font-style:italic;color:var(--gold-bright);font-weight:400}
+  .hero h1 .row2{display:block;color:#fff;letter-spacing:.06em}
+  .hero p{margin:28px 0 36px;color:var(--text-dim);font-size:17px;max-width:520px}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-stats{display:flex;gap:40px;margin-top:54px;padding-top:36px;border-top:1px solid var(--line)}
+  .stat .num{font-family:var(--serif);font-size:30px;color:var(--gold-bright);font-weight:600}
+  .stat .lbl{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--text-faint);margin-top:4px}
+  @media (max-width:980px){
+    .hero{grid-template-columns:1fr;min-height:auto}
+    .hero-art{height:60vh;min-height:380px;order:-1}
+    .hero-art::after{background:linear-gradient(180deg, transparent 50%, var(--bg) 100%)}
+    .hero-content{padding:48px 24px 80px}
+  }
+
+  /* ---------- Mission strip ---------- */
+  .strip{padding:46px 22px;border-bottom:1px solid var(--line);background:linear-gradient(180deg, rgba(201,164,92,.04), transparent)}
+  .strip-inner{max-width:1000px;margin:0 auto;text-align:center;font-family:var(--serif);font-size:clamp(20px, 2.2vw, 28px);font-weight:400;color:#f1e6cd;font-style:italic;letter-spacing:.005em}
+  .strip-inner span{color:var(--gold)}
+
+  /* ---------- Campus cards ---------- */
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  @media (max-width:880px){.grid-3{grid-template-columns:1fr}}
+  .card{background:linear-gradient(180deg, var(--bg-card), #121212);border:1px solid var(--line);border-radius:var(--rad-lg);padding:36px 30px;transition:transform .35s ease,border-color .3s,box-shadow .35s;position:relative;overflow:hidden}
+  .card::before{content:"";position:absolute;inset:0;background:radial-gradient(400px 200px at 50% -50px, rgba(201,164,92,.10), transparent 60%);opacity:0;transition:opacity .4s}
+  .card:hover{transform:translateY(-6px);border-color:rgba(201,164,92,.35);box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+  .card:hover::before{opacity:1}
+  .card .num{font-family:var(--serif);font-size:14px;color:var(--gold);letter-spacing:.3em}
+  .card h3{margin:18px 0 12px;font-size:26px}
+  .card p{color:var(--text-dim);font-size:15px;line-height:1.65;margin:0}
+  .card .ico{width:48px;height:48px;border-radius:12px;border:1px solid var(--line-strong);display:grid;place-items:center;color:var(--gold-bright);margin-bottom:6px}
+
+  /* ---------- Two-col content ---------- */
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+  @media (max-width:880px){.two-col{grid-template-columns:1fr;gap:40px}}
+  .visual{border-radius:var(--rad-lg);overflow:hidden;border:1px solid var(--line);background:#000;box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+  .visual img{width:100%;height:auto;display:block}
+
+  /* ---------- Problem section ---------- */
+  .problem{background:linear-gradient(180deg, #0a0a0a, #0d0d0d 60%, #0a0a0a)}
+  .problem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:54px}
+  @media (max-width:880px){.problem-grid{grid-template-columns:1fr}}
+  .pcard{padding:30px;border:1px solid var(--line);border-radius:var(--rad);background:rgba(255,255,255,.015)}
+  .pcard .pct{font-family:var(--serif);font-size:46px;color:var(--gold-bright);font-weight:600;line-height:1}
+  .pcard h4{margin:14px 0 10px;font-size:18px;font-family:var(--sans);font-weight:600;color:#fff}
+  .pcard p{margin:0;color:var(--text-dim);font-size:14.5px}
+
+  /* ---------- Testimonials / proof ---------- */
+  .proof{background:linear-gradient(180deg, #0c0c0c, #0a0a0a)}
+  .testimonial-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:54px}
+  @media (max-width:980px){.testimonial-grid{grid-template-columns:1fr;max-width:560px;margin-left:auto;margin-right:auto}}
+  .tcard{background:#0f0f0f;border:1px solid var(--line);border-radius:var(--rad-lg);overflow:hidden;transition:.35s}
+  .tcard:hover{border-color:rgba(201,164,92,.35);transform:translateY(-4px)}
+  .tcard img{width:100%;height:280px;object-fit:cover;object-position:left top}
+  .tcard .body{padding:22px 24px 26px}
+  .tcard .name{font-family:var(--serif);font-size:22px;color:#fff}
+  .tcard .quote{margin-top:8px;color:var(--text-dim);font-size:14.5px}
+  .tcard .badge{display:inline-block;margin-top:14px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold-dark);padding:5px 10px;border-radius:999px}
+
+  /* ---------- Pillars ---------- */
+  .pillars-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:54px}
+  @media (max-width:880px){.pillars-grid{grid-template-columns:1fr}}
+  .pillar{position:relative;border:1px solid var(--line);border-radius:var(--rad-lg);overflow:hidden;background:#0e0e0e;min-height:380px;display:flex;flex-direction:column;justify-content:flex-end;transition:.35s}
+  .pillar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45;transition:.5s}
+  .pillar::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg, transparent 30%, rgba(0,0,0,.95) 100%)}
+  .pillar:hover{border-color:rgba(201,164,92,.4)}
+  .pillar:hover img{opacity:.6;transform:scale(1.04)}
+  .pillar .body{position:relative;z-index:1;padding:30px}
+  .pillar h3{font-size:26px;color:#fff;margin-bottom:8px}
+  .pillar p{color:var(--text-dim);font-size:14.5px;margin:0}
+
+  /* ---------- Pricing ---------- */
+  .pricing{background:linear-gradient(180deg, #0b0b0b, #0a0a0a)}
+  .pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:54px;align-items:stretch}
+  @media (max-width:980px){.pricing-grid{grid-template-columns:1fr;max-width:520px;margin-left:auto;margin-right:auto}}
+  .plan{background:#101010;border:1px solid var(--line);border-radius:22px;padding:36px 30px;display:flex;flex-direction:column;transition:.3s;position:relative}
+  .plan:hover{border-color:rgba(201,164,92,.3);transform:translateY(-4px)}
+  .plan.featured{border-color:rgba(201,164,92,.55);background:linear-gradient(180deg, #14110a, #0e0c08);box-shadow:0 30px 60px -30px rgba(201,164,92,.35)}
+  .plan-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--gold);color:#0a0a0a;font-size:11px;letter-spacing:.22em;text-transform:uppercase;padding:6px 14px;border-radius:999px;font-weight:700}
+  .plan h3{font-size:20px;font-family:var(--sans);font-weight:500;color:#fff;letter-spacing:.18em;text-transform:uppercase}
+  .plan .price{font-family:var(--serif);font-size:54px;color:#fff;font-weight:600;margin-top:18px;line-height:1}
+  .plan .price small{font-family:var(--sans);font-size:15px;color:var(--text-dim);font-weight:400;margin-left:4px;letter-spacing:.04em}
+  .plan ul{list-style:none;padding:0;margin:28px 0;display:flex;flex-direction:column;gap:14px}
+  .plan li{display:flex;gap:12px;color:var(--text-dim);font-size:14.5px;line-height:1.55}
+  .plan li svg{flex-shrink:0;margin-top:3px;color:var(--green)}
+  .plan .btn{width:100%;justify-content:center;margin-top:auto}
+
+  /* ---------- VIP perks ---------- */
+  .perks{background:linear-gradient(180deg,#0a0a0a,#0c0c0c)}
+  .perks-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:46px}
+  @media (max-width:880px){.perks-grid{grid-template-columns:1fr}}
+  .perk{padding:24px 22px;border:1px solid var(--line);border-radius:var(--rad);background:rgba(255,255,255,.015);display:flex;gap:16px;align-items:flex-start}
+  .perk .pico{width:38px;height:38px;border-radius:10px;border:1px solid var(--gold-dark);display:grid;place-items:center;color:var(--gold-bright);flex-shrink:0}
+  .perk h4{margin:0 0 6px;font-size:15.5px;color:#fff;font-weight:600}
+  .perk p{margin:0;color:var(--text-dim);font-size:14px;line-height:1.55}
+
+  /* ---------- Payment terms ---------- */
+  .terms{background:#0c0c0c}
+  .terms-box{margin-top:30px;border:1px dashed var(--line-strong);border-radius:var(--rad-lg);padding:36px;display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:flex-start}
+  @media (max-width:780px){.terms-box{grid-template-columns:1fr}}
+  .terms-box .ico{width:54px;height:54px;border-radius:14px;background:rgba(201,164,92,.08);display:grid;place-items:center;color:var(--gold-bright);border:1px solid var(--gold-dark)}
+  .terms-list{display:flex;flex-direction:column;gap:14px}
+  .terms-list li{list-style:none;color:var(--text-dim);font-size:15px;display:flex;gap:12px}
+  .terms-list li::before{content:"›";color:var(--gold);font-weight:600;line-height:1.55}
+
+  /* ---------- Final CTA ---------- */
+  .final{padding:140px 22px;text-align:center;background:radial-gradient(ellipse at center, rgba(201,164,92,.08), transparent 60%)}
+  .final h2{font-size:clamp(40px, 6vw, 76px);max-width:900px;margin:0 auto;font-weight:400}
+  .final h2 em{color:var(--gold-bright);font-style:italic}
+  .final p{color:var(--text-dim);max-width:580px;margin:24px auto 40px;font-size:17px}
+  .final .btn{padding:20px 38px;font-size:16px}
+  .final-meta{margin-top:34px;color:var(--text-faint);font-size:13px;letter-spacing:.06em}
+
+  /* ---------- Footer ---------- */
+  footer{padding:54px 22px 36px;border-top:1px solid var(--line);background:#080808}
+  .foot-inner{max-width:var(--max);margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+  .foot-brand{display:flex;align-items:center;gap:14px}
+  .foot-brand .brand-mark{width:42px;height:42px}
+  .foot-brand .name{font-family:var(--serif);font-size:18px;letter-spacing:.22em;color:#fff}
+  .foot-meta{color:var(--text-faint);font-size:13px;text-align:right}
+  .foot-meta em{font-style:normal;color:var(--gold)}
+
+  /* ---------- Reveal ---------- */
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .8s ease, transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark"><img src="images/logos/logo-black.jpg" alt=""></span>
+      <span class="brand-name">THE 1% CLUB</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#campuses">Campuses</a>
+      <a href="#offer">Offer</a>
+      <a href="#proof">Members</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+    <a class="nav-cta" href="https://www.skool.com/1percent/about?ref=daadda8aec2c4acdbd499f05cc538a3b" target="_blank" rel="noopener">Бүртгүүлэх →</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-flag">🇲🇳 &nbsp; A.I · BRAND · INCOME</div>
+      <h1>THE <span class="accent">1%</span> <span class="row2">CLUB</span></h1>
+      <p>Built for Mongolians who refuse to be average - mastering A.I, Personal Branding and Digital Income.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="https://www.skool.com/1percent/about?ref=daadda8aec2c4acdbd499f05cc538a3b" target="_blank" rel="noopener">Бүртгүүлэх <span class="arrow">→</span></a>
+        <a class="btn btn-ghost" href="#offer">Бидний санал</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="num">800+</div><div class="lbl">Active members</div></div>
+        <div class="stat"><div class="num">300h+</div><div class="lbl">Recorded vault</div></div>
+        <div class="stat"><div class="num">2026</div><div class="lbl">Strongest year</div></div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <img src="images/source/image03.jpg" alt="THE 1% CLUB">
+    </div>
+    <button class="scroll-cue" type="button" aria-label="Дэлгэрэнгүй" data-target="#campuses">
+      <span class="label">Дэлгэрэнгүй</span>
+      <span class="mouse" aria-hidden="true"></span>
+    </button>
+  </section>
+
+  <!-- MISSION STRIP -->
+  <div class="strip">
+    <div class="strip-inner">
+      “Бид гишүүддээ <span>бизнесийн ертөнцөд өрсөлдөөний давуу тал</span> олгох —<br>
+      2026 онд хамгийн хүчтэй ажиллаж буй 3 campus-г санал болгодог.”
+    </div>
+  </div>
+
+  <!-- CAMPUSES -->
+  <section id="campuses">
+    <div class="container">
+      <div class="eyebrow">Гурван Campus</div>
+      <h2>Бизнес, бренд, оюун ухаан — нэг дор.</h2>
+      <p class="lede">Энд зөвхөн онол биш. Жинхэнэ амьдрал дээр туршигдсан бодит арга барилуудыг сурах болно.</p>
+
+      <div class="grid-3" style="margin-top:54px">
+        <div class="card reveal">
+          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h18l-2 12H5L3 7Z"/><path d="M8 7V5a4 4 0 0 1 8 0v2"/></svg></div>
+          <div class="num">01</div>
+          <h3>E-Commerce</h3>
+          <p>Биет бараа, дижитал бараа, үйлчилгээгээ дэлхийн зах зээлд санал болгож, олон сувгаар орлого үүсгэх систем.</p>
+        </div>
+        <div class="card reveal">
+          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
+          <div class="num">02</div>
+          <h3>Content Creation</h3>
+          <p>Instagram, YouTube дээр хувь хүний бренд бүтээж, Branded E-Commerce-ийг scale хийх стратеги.</p>
+        </div>
+        <div class="card reveal">
+          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/><circle cx="12" cy="12" r="3"/></svg></div>
+          <div class="num">03</div>
+          <h3>Generative A.I</h3>
+          <p>Бүх түвшний хамгийн сүүлийн үеийн A.I мэдээллийг хуваалцаж, бизнест шууд хэрэгжүүлэх ур чадварыг олгоно.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFFER -->
+  <section id="offer" style="padding-top:40px">
+    <div class="container">
+      <div class="two-col">
+        <div>
+          <div class="eyebrow">Юу авах вэ</div>
+          <h2>Зөвхөн мөнгө биш -<br>систем, хүрээлэл, мэдлэг.</h2>
+          <p class="lede">Сургалт, материал, чиглүүлэгээс гадна:</p>
+          <ul style="list-style:none;padding:0;margin:30px 0 0;display:flex;flex-direction:column;gap:18px">
+            <li style="display:flex;gap:16px;align-items:flex-start"><span style="color:var(--gold);font-family:var(--serif);font-size:22px;line-height:1">01</span>
+              <div><strong style="color:#fff">Start Here.</strong> <span style="color:var(--text-dim)">Ямар хүн ямар төрлийн бизнес эрхлэх, бизнес хийж эхлэх цагаан толгой.</span></div></li>
+            <li style="display:flex;gap:16px;align-items:flex-start"><span style="color:var(--gold);font-family:var(--serif);font-size:22px;line-height:1">02</span>
+              <div><strong style="color:#fff">Affiliate Marketing.</strong> <span style="color:var(--text-dim)">Борлуулалт тутмаас насан туршийн 40% commission авах боломж.</span></div></li>
+            <li style="display:flex;gap:16px;align-items:flex-start"><span style="color:var(--gold);font-family:var(--serif);font-size:22px;line-height:1">03</span>
+              <div><strong style="color:#fff">Recording Vault.</strong> <span style="color:var(--text-dim)">Бидний орсон бүх сургалтууд хадгалагдаж үлддэг — +300 цагийн контент.</span></div></li>
+          </ul>
+        </div>
+        <div class="visual reveal">
+          <img src="images/source/image01.jpg" alt="Inside the vault">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section class="problem">
+    <div class="container">
+      <div class="eyebrow">Яагаад чи урагшилж чадахгүй байна вэ</div>
+      <h2>Цалингаас цалингийн хооронд<br>амьдрах систем - design-аар нь ийм.</h2>
+      <p class="lede">Шалтгаан нь та биш - систем. Тогтмол орлого + инфляци = ядуу хэвээр үлдэх томъёо. Та энэ 15%-г давах хэрэгтэй.</p>
+
+      <div class="problem-grid">
+        <div class="pcard reveal">
+          <div class="pct">−15%</div>
+          <h4>Жил бүрийн алдагдал</h4>
+          <p>Инфляци таны мөнгөний үнэ цэнийг чимээгүйхэн идэж дуусгадаг.</p>
+        </div>
+        <div class="pcard reveal">
+          <div class="pct">0%</div>
+          <h4>Цалингийн өсөлт</h4>
+          <p>Цалин өсөхгүй, эсвэл өссөн ч инфляци, татвар, шимтгэлд "идүүлдэг".</p>
+        </div>
+        <div class="pcard reveal">
+          <div class="pct">∞</div>
+          <h4>Шинэ эх үүсвэр</h4>
+          <p>Илүү том мөнгөн урсгал, олон эх үүсвэр, бизнес ба хөрөнгө оруулалт.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS / PROOF -->
+  <section id="proof" class="proof">
+    <div class="container">
+      <div class="eyebrow">Гишүүдийн ялалт</div>
+      <h2>800+ хүн бодит өөрчлөлт хийж байна.</h2>
+      <p class="lede">Энд хуурамч амлалт байхгүй. Тогтвортой өсөлтийн зарчим, сэтгэлгээ, бизнесийн арга барил - баталгаажсан үр дүнтэй.</p>
+
+      <div class="testimonial-grid">
+        <div class="tcard reveal">
+          <img src="images/source/image04.jpg" alt="Member story">
+          <div class="body">
+            <div class="badge">Ялалтын тунхаг</div>
+            <div class="name" style="margin-top:12px">120 сая ₮</div>
+            <p class="quote">18 насандаа 120 сая төгрөгийн машин авсан бодит түүх — клубын гишүүний санал болгосон стратегиар.</p>
+          </div>
+        </div>
+        <div class="tcard reveal">
+          <img src="images/source/image07.jpg" alt="Member income">
+          <div class="body">
+            <div class="badge">Бизнес / Борлуулалт</div>
+            <div class="name" style="margin-top:12px">325 сая ₮</div>
+            <p class="quote">Сүүлийн 2 сард 1% Club-д нэгдээд 325,981,495 MNT орлого үүсгэсэн гишүүний баталгаа.</p>
+          </div>
+        </div>
+        <div class="tcard reveal">
+          <img src="images/source/image17.jpg" alt="Member declaration">
+          <div class="body">
+            <div class="badge">1 сарын тунхаг</div>
+            <div class="name" style="margin-top:12px">27 сая ₮ / сар</div>
+            <p class="quote">Гэрээсээ хүүхдээ харангаа сард 27 сая төгрөгийн орлого олж буй ээжийн жинхэнэ түүх.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PILLARS -->
+  <section>
+    <div class="container">
+      <div class="eyebrow">Гурван багана</div>
+      <h2>Бизнес. Хүрээлэл. Амьдрал.</h2>
+      <p class="lede">The 1% Club нь зөвхөн бараа зардаг хүн биш — бизнес эрхлэгч болохын цогц аялал.</p>
+
+      <div class="pillars-grid">
+        <div class="pillar reveal">
+          <img src="images/source/image05.jpg" alt="">
+          <div class="body">
+            <h3>Business Mastery</h3>
+            <p>Зөвхөн бараа зардаг хүн биш, бизнес эрхлэгч болох цогц сургалт.</p>
+          </div>
+        </div>
+        <div class="pillar reveal">
+          <img src="images/source/image05.jpg" alt="" style="object-position:center center">
+          <div class="body">
+            <h3>VIP Circle</h3>
+            <p>Бидэнтэй хамт 1 жилийг хамт өнгөрүүлж, олон бүтээж ирсэн танилцагсдын хүрээлэл.</p>
+          </div>
+        </div>
+        <div class="pillar reveal">
+          <img src="images/source/image05.jpg" alt="" style="object-position:right center">
+          <div class="body">
+            <h3>Life Mastery</h3>
+            <p>Монгол нийгэмд яаж амжилттай, хүчирхэг, эрх чөлөөтэй, тогтвортой амьдрах вэ.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing" class="pricing">
+    <div class="container">
+      <div class="eyebrow">Pricing</div>
+      <h2>Өөрт тохирох багцаа сонго.</h2>
+      <p class="lede">Сарын төлбөр автоматаар татагдана. Хэзээ ч цуцлах боломжтой. Тогтвортой үр дүн - нэг шийдвэрээс эхэлдэг.</p>
+
+      <div class="pricing-grid">
+        <!-- Standard -->
+        <div class="plan reveal">
+          <h3>Standard</h3>
+          <div class="price">$79<small>/ сар</small></div>
+          <ul>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5 9-11"/></svg>Эхний 24 цагт өөрийн бизнесийг эхлүүлэх арга</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5 9-11"/></svg>E-Commerce -г Монголд A.I -ний тусламжтай хийх хичээл</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5 9-11"/></svg>IG / FB / YT дээр өндөр хандалт авах нарийн стратегиуд</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5 9-11"/></svg>Долоо хоногт 1 удаа LIVE дуудлага</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://www.skool.com/1percent/about?ref=daadda8aec2c4acdbd499f05cc538a3b" target="_blank" rel="noopener">Эхлүүлэх</a>
+        </div>
+
+        <!-- Premium -->
+        <div class="plan featured reveal">
+          <span class="plan-badge">Most Popular</span>
+          <h3>Premium</h3>
+          <div class="price">$116<small>/ сар</small></div>
+          <ul>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5 9-11"/></svg>Standard багцад орсон бүх зүйлс</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5 9-11"/></svg>Дэлхийд шинээр гарч буй A.I Model -уудын талаарх хичээл өдөр бүр</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5 9-11"/></svg>Сар бүрийн гишүүдийн амьд уулзалт</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5 9-11"/></svg>Долоо хоногт нийт 3 удаа LIVE дуудлага</li>
+          </ul>
+          <a class="btn btn-primary" href="https://www.skool.com/1percent/about?ref=daadda8aec2c4acdbd499f05cc538a3b" target="_blank" rel="noopener">Premium авах <span class="arrow">→</span></a>
+        </div>
+
+        <!-- VIP -->
+        <div class="plan reveal">
+          <h3>VIP</h3>
+          <div class="price">$1,200<small>/ жил</small></div>
+          <ul>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5 9-11"/></svg>Өмнөх багцуудад орсон бүх сургалт, уулзалт</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5 9-11"/></svg>Tugo-тэй 1 цагийн хувьчилсан уулзалт</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5 9-11"/></svg>24/7 чат нээлттэй ба зөвлөгөө авах боломж</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5 9-11"/></svg>Дэлхийн luxury аялалд хамрагдах эрх</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://www.skool.com/1percent/about?ref=daadda8aec2c4acdbd499f05cc538a3b" target="_blank" rel="noopener">VIP болох</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIP PERKS -->
+  <section class="perks">
+    <div class="container">
+      <div class="eyebrow">Онцлох давуу талууд</div>
+      <h2>Гишүүн болсон цагаас<br>өөр хүрээлэлд орно.</h2>
+
+      <div class="perks-grid">
+        <div class="perk reveal"><div class="pico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7l3-7Z"/></svg></div><div><h4>Өндөр шагнал бүхий тэмцээн</h4><p>Гишүүд хоорондын уралдаан, мөнгөн шагналтай.</p></div></div>
+        <div class="perk reveal"><div class="pico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 22a8 8 0 0 1 16 0"/></svg></div><div><h4>1-on-1 Business Roast</h4><p>Tugo-тэй биечлэн уулзаж бизнес болон брендийнхээ зөвлөгөө аваарай.</p></div></div>
+        <div class="perk reveal"><div class="pico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h20M2 6h20M2 18h12"/></svg></div><div><h4>Live Q&amp;A Calls</h4><p>Хувьчилсан зөвлөгөө, амьд уулзалт — тогтмол хуваарьтай.</p></div></div>
+        <div class="perk reveal"><div class="pico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg></div><div><h4>Crypto Investment Group</h4><p>Хөрөнгө оруулалтын стратеги, нээлттэй дискус, тренд анализ.</p></div></div>
+        <div class="perk reveal"><div class="pico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg></div><div><h4>Тогтмол амьд уулзалт</h4><p>Танилцаж, харилцаа холбоо үүсгэх — оффлайн арга хэмжээнүүд.</p></div></div>
+        <div class="perk reveal"><div class="pico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7l9 6 9-6M3 7v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7"/></svg></div><div><h4>Дэлхийн Luxury Аялал</h4><p>VIP гишүүдэд зориулсан олон улсын онцгой аяллууд.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAYMENT TERMS -->
+  <section class="terms">
+    <div class="container">
+      <div class="eyebrow">💳 Төлбөрийн нөхцөл</div>
+      <h2>Ил тод. Энгийн. Шударга.</h2>
+
+      <div class="terms-box">
+        <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 11h18"/></svg></div>
+        <ul class="terms-list">
+          <li>Холбосон картнаас автоматаар 30 хоног тутам татагдана.</li>
+          <li>Дараа сарын төлбөр хугацаандаа төлөгдөөгүй бол 7 хоногийн дараа гишүүнчлэл автоматаар цуцлагдана.</li>
+          <li>Буцаалт хийгдэхгүй тул нэгдэхээсээ өмнө бүх мэдээллийг сайтар уншиж танилцана уу.</li>
+          <li>Чадварлаг entrepreneur-ууд таны бизнес ба хувийн амьдралд зөвлөгөө өгч, хурдацтай өсөлтөд хөтлөн чиглүүлнэ.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final">
+    <div class="container">
+      <div class="eyebrow" style="justify-content:center">Эцсийн алхам</div>
+      <h2>6 сарын дараа таны амьдрал - <em>огт өөр түвшинд.</em></h2>
+      <p>Хэрвээ та сарын тогтмол орлогоо $1,000 – $10,000 хүргэх, эсвэл бизнесээ scale хийх, хөрөнгө оруулалт хийх зорилготой бол The 1% Club яг танд зориулагдсан.</p>
+      <a class="btn btn-primary" href="https://www.skool.com/1percent/about?ref=daadda8aec2c4acdbd499f05cc538a3b" target="_blank" rel="noopener">“THE 1% CLUB”-д нэгдэх <span class="arrow">→</span></a>
+      <div class="final-meta">Бүртгүүлэх линк нь skool.com/1percent дээр нээгдэнэ</div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot-inner">
+    <div class="foot-brand">
+      <span class="brand-mark"><img src="images/logos/logo-black.jpg" alt=""></span>
+      <span class="name">THE 1% CLUB</span>
+    </div>
+    <div class="foot-meta">© 2026 THE 1% CLUB. <em>Built with intent. Grown with precision.</em></div>
+  </div>
+</footer>
+
+<script>
+  // Reveal-on-scroll
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }});
+  },{threshold:.12, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // Scroll cue → smooth-scroll to next section
+  document.querySelectorAll('.scroll-cue').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const sel = btn.dataset.target || '#campuses';
+      const el = document.querySelector(sel);
+      if(!el) return;
+      const navH = document.querySelector('.nav')?.offsetHeight || 0;
+      const y = el.getBoundingClientRect().top + window.scrollY - navH - 8;
+      window.scrollTo({top:y, behavior:'smooth'});
+    });
+  });
+</script>
+</body>
+</html>
